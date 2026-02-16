@@ -1,0 +1,115 @@
+.app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(ellipse at center, #0a0a1a 0%, #000 100%);
+}
+
+.toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 100%);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(74, 158, 255, 0.3);
+}
+
+.toolbar h1 {
+  font-size: 24px;
+  font-weight: 600;
+  background: linear-gradient(45deg, #4a9eff, #00ff88);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+}
+
+.tools {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.tools button {
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.tools button:hover {
+  background: rgba(74, 158, 255, 0.2);
+  border-color: rgba(74, 158, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(74, 158, 255, 0.3);
+}
+
+.tools button.active {
+  background: rgba(74, 158, 255, 0.4);
+  border-color: #4a9eff;
+  box-shadow: 0 0 20px rgba(74, 158, 255, 0.5);
+}
+
+.info {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 15px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(74, 158, 255, 0.3);
+  backdrop-filter: blur(10px);
+  font-size: 14px;
+  z-index: 1000;
+}
+
+.info p {
+  margin: 5px 0;
+  color: #4a9eff;
+}
+
+.info strong {
+  color: #00ff88;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .toolbar {
+    height: 120px;
+    flex-direction: column;
+    padding: 15px;
+  }
+  
+  .toolbar h1 {
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  
+  .tools {
+    justify-content: center;
+  }
+  
+  .tools button {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .info {
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    font-size: 12px;
+  }
+}
